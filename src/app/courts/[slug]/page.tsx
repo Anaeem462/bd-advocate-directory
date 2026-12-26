@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, MapPin, Phone, Mail } from "lucide-react";
+import { ArrowLeft, ExternalLink, MapPin, Phone, Mail, Building2 } from "lucide-react";
 import { getDictionary, getServerLocale, pickLocalized } from "@/i18n";
 import { prisma } from "@/lib/db";
 import { formatDateDDMMYYYY, safeExternalUrl } from "@/lib/utils";
@@ -21,6 +21,12 @@ export default async function CourtDetailPage({
     where: { slug, isActive: true },
     include: {
       district: { include: { division: true } },
+      parentCourt: { select: { id: true, slug: true, nameBn: true, nameEn: true } },
+      subCourts: {
+        where: { isActive: true },
+        select: { id: true, slug: true, nameBn: true, nameEn: true, courtType: true, unitNumber: true },
+        orderBy: [{ courtType: "asc" }, { unitNumber: "asc" }, { nameEn: "asc" }],
+      },
       advocates: {
         where: {
           advocate: { verificationStatus: "VERIFIED", user: { status: "ACTIVE" } },
@@ -54,6 +60,17 @@ export default async function CourtDetailPage({
       </Link>
 
       <div className="card mt-4 p-6">
+        {court.parentCourt && (
+          <p className="mb-2 text-xs text-slate-600">
+            <Link
+              href={`/courts/${court.parentCourt.slug}`}
+              className="font-medium text-civic-700 hover:underline"
+            >
+              {pickLocalized(locale, court.parentCourt.nameBn, court.parentCourt.nameEn)}
+            </Link>{" "}
+            ›
+          </p>
+        )}
         <h1 className="text-2xl font-bold text-slate-900">
           {pickLocalized(locale, court.nameBn, court.nameEn)}
         </h1>
@@ -133,6 +150,32 @@ export default async function CourtDetailPage({
           </p>
         </div>
       </div>
+
+      {court.subCourts.length > 0 && (
+        <section className="card mt-6 p-6">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+            <Building2 className="h-5 w-5 text-civic-700" aria-hidden="true" />
+            {locale === "bn" ? "অধীনস্থ আদালত ও বেঞ্চসমূহ" : "Sub-Courts & Benches"}
+          </h2>
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {court.subCourts.map((sc) => (
+              <li key={sc.id}>
+                <Link
+                  href={`/courts/${sc.slug}`}
+                  className="block rounded-lg border border-slate-200 p-3.5 transition hover:border-civic-300 hover:bg-civic-50/40"
+                >
+                  <p className="font-semibold text-slate-900">
+                    {pickLocalized(locale, sc.nameBn, sc.nameEn)}
+                  </p>
+                  <p className="mt-0.5 text-xs text-civic-700">
+                    {t.courts.types[sc.courtType]}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="card mt-6 p-6">
         <h2 className="text-lg font-bold text-slate-900">{t.courts.practisingAdvocates}</h2>

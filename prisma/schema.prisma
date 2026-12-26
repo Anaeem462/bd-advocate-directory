@@ -52,13 +52,30 @@ enum CourtType {
   SUPREME_APPELLATE
   SUPREME_HIGH_COURT
   DISTRICT_JUDGE
+  ADDITIONAL_DISTRICT_JUDGE
+  JOINT_DISTRICT_JUDGE
+  SENIOR_ASSISTANT_JUDGE
+  ASSISTANT_JUDGE
   SESSIONS
+  METROPOLITAN_SESSIONS
   CHIEF_JUDICIAL_MAGISTRATE
+  ADDITIONAL_CHIEF_JUDICIAL_MAGISTRATE
+  SENIOR_JUDICIAL_MAGISTRATE
+  JUDICIAL_MAGISTRATE
+  CHIEF_METROPOLITAN_MAGISTRATE
+  ADDITIONAL_CHIEF_METROPOLITAN_MAGISTRATE
   METROPOLITAN_MAGISTRATE
+  SPECIAL_JUDGE
+  NARI_O_SHISHU_TRIBUNAL
+  SPEEDY_TRIAL_TRIBUNAL
+  CYBER_TRIBUNAL
   TRIBUNAL
   LABOUR
   ADMINISTRATIVE
   FAMILY
+  ARTHA_RIN
+  ENVIRONMENT_COURT
+  LAND_SURVEY_TRIBUNAL
   OTHER
 }
 
@@ -312,10 +329,13 @@ model District {
 model Court {
   id            String    @id @default(uuid()) @db.Uuid
   districtId    String    @map("district_id") @db.Uuid
+  parentCourtId String?   @map("parent_court_id") @db.Uuid
   slug          String    @unique @db.VarChar(160)
   nameBn        String    @map("name_bn") @db.VarChar(220)
   nameEn        String    @map("name_en") @db.VarChar(220)
   courtType     CourtType @map("court_type")
+  designation   String?   @db.VarChar(120)
+  unitNumber    Int?      @map("unit_number")
   address       String?   @db.Text
   latitude      Float?
   longitude     Float?
@@ -326,11 +346,15 @@ model Court {
   lastUpdatedAt DateTime  @default(now()) @map("last_updated_at") @db.Timestamptz(6)
   isActive      Boolean   @default(true) @map("is_active")
 
-  district  District        @relation(fields: [districtId], references: [id], onDelete: Restrict)
-  advocates AdvocateCourt[]
-  cases     Case[]
+  district    District        @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  parentCourt Court?          @relation("CourtHierarchy", fields: [parentCourtId], references: [id], onDelete: SetNull)
+  subCourts   Court[]         @relation("CourtHierarchy")
+  advocates   AdvocateCourt[]
+  cases       Case[]
 
   @@index([districtId, courtType])
+  @@index([parentCourtId])
+  @@index([districtId, designation, unitNumber])
   @@map("courts")
 }
 

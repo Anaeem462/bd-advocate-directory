@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { AlertTriangle, CalendarDays, Plus, Printer } from "lucide-react";
 import { getDictionary, getServerLocale, pickLocalized } from "@/i18n";
-import { requireAdvocate } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getAdvocateWarnings, withSerialNumbers } from "@/lib/cases";
 import {
@@ -15,7 +16,13 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function DashboardHomePage() {
-  const session = await requireAdvocate();
+  const session = await getSession();
+  if (!session) redirect("/auth/login");
+  if (!session.advocateProfile) {
+    if (session.role === "ADMIN") redirect("/admin");
+    redirect("/auth/register");
+  }
+  const advocateProfile = session.advocateProfile;
   const locale = await getServerLocale();
   const t = getDictionary(locale);
 
@@ -25,7 +32,7 @@ export default async function DashboardHomePage() {
   const [todayRaw, tomorrowCount, warnings] = await Promise.all([
     prisma.case.findMany({
       where: {
-        advocateId: session.advocateProfile.id,
+        advocateId: advocateProfile.id,
         archivedAt: null,
         status: "OPEN",
         nextDate: isoToUtcDate(todayISO),
@@ -37,13 +44,13 @@ export default async function DashboardHomePage() {
     }),
     prisma.case.count({
       where: {
-        advocateId: session.advocateProfile.id,
+        advocateId: advocateProfile.id,
         archivedAt: null,
         status: "OPEN",
         nextDate: isoToUtcDate(tomorrowISO),
       },
     }),
-    getAdvocateWarnings(session.advocateProfile.id),
+    getAdvocateWarnings(advocateProfile.id),
   ]);
 
   const todayCases = withSerialNumbers(todayRaw);
@@ -58,8 +65,8 @@ export default async function DashboardHomePage() {
             {t.dashboard.welcome},{" "}
             {pickLocalized(
               locale,
-              session.advocateProfile.fullNameBn,
-              session.advocateProfile.fullNameEn
+              advocateProfile.fullNameBn,
+              advocateProfile.fullNameEn
             )}
           </h1>
           <p className="mt-0.5 text-sm text-slate-600">

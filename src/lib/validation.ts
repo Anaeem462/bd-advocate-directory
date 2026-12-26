@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { normalizeBdMobile } from "./utils";
+import { ALL_COURT_TYPE_VALUES } from "./court-templates";
 
 export const bdMobileSchema = z
   .string()
@@ -167,21 +168,18 @@ export const caseCloseSchema = z.object({
 
 export const courtWriteSchema = z.object({
   districtId: z.string().uuid(),
+  parentCourtId: z
+    .union([z.string().uuid(), z.literal(""), z.null(), z.undefined()])
+    .transform((v) => (v && v.length > 0 ? v : null)),
   nameBn: z.string().trim().min(2).max(220),
   nameEn: z.string().trim().min(2).max(220),
-  courtType: z.enum([
-    "SUPREME_APPELLATE",
-    "SUPREME_HIGH_COURT",
-    "DISTRICT_JUDGE",
-    "SESSIONS",
-    "CHIEF_JUDICIAL_MAGISTRATE",
-    "METROPOLITAN_MAGISTRATE",
-    "TRIBUNAL",
-    "LABOUR",
-    "ADMINISTRATIVE",
-    "FAMILY",
-    "OTHER",
-  ]),
+  courtType: z.enum(ALL_COURT_TYPE_VALUES),
+  designation: z
+    .union([z.string().trim().max(120), z.literal(""), z.null(), z.undefined()])
+    .transform((v) => (v && v.length > 0 ? v : null)),
+  unitNumber: z
+    .union([z.coerce.number().int().min(1).max(200), z.null(), z.undefined()])
+    .transform((v) => (typeof v === "number" && Number.isFinite(v) ? v : null)),
   address: z
     .union([z.string().trim().max(500), z.literal(""), z.null()])
     .optional()
@@ -208,6 +206,28 @@ export const courtWriteSchema = z.object({
     .default([]),
   source: z.string().trim().min(2).max(400),
   isActive: z.boolean().default(true),
+});
+
+export const courtBulkGenerateSchema = z.object({
+  districtId: z.string().uuid(),
+  parentCourtId: z
+    .union([z.string().uuid(), z.literal(""), z.null(), z.undefined()])
+    .transform((v) => (v && v.length > 0 ? v : null)),
+  source: z.string().trim().min(2).max(400),
+  address: z
+    .union([z.string().trim().max(500), z.literal(""), z.null()])
+    .optional()
+    .transform((v) => (v && v.length > 0 ? v : null)),
+  items: z
+    .array(
+      z.object({
+        templateKey: z.string().trim().min(1).max(120),
+        count: z.coerce.number().int().min(1).max(30),
+        startFrom: z.coerce.number().int().min(1).max(200).default(1),
+      })
+    )
+    .min(1)
+    .max(30),
 });
 
 export const correctionRequestSchema = z.object({

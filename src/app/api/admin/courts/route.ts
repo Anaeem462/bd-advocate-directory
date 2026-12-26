@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
+import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 import { courtWriteSchema } from "@/lib/validation";
@@ -20,10 +21,13 @@ export async function POST(request: Request) {
     const court = await prisma.court.create({
       data: {
         districtId: body.districtId,
+        parentCourtId: body.parentCourtId,
         slug,
         nameBn: body.nameBn,
         nameEn: body.nameEn,
         courtType: body.courtType,
+        designation: body.designation,
+        unitNumber: body.unitNumber,
         address: body.address,
         latitude: body.latitude ?? null,
         longitude: body.longitude ?? null,
@@ -43,7 +47,12 @@ export async function POST(request: Request) {
       action: "COURT_CREATE",
       entityType: "Court",
       entityId: court.id,
-      diff: { nameEn: court.nameEn, source: court.source },
+      diff: {
+        nameEn: court.nameEn,
+        courtType: court.courtType,
+        unitNumber: court.unitNumber,
+        source: court.source,
+      },
       ip: meta.ip,
       userAgent: meta.userAgent,
     });
@@ -61,16 +70,19 @@ export async function PUT(request: Request) {
   try {
     const admin = await requireAdmin();
     const raw = await request.json();
-    const id = String(raw?.id ?? "");
+    const id = z.string().uuid().parse(raw?.id);
     const body = courtWriteSchema.parse(raw);
 
     const court = await prisma.court.update({
       where: { id },
       data: {
         districtId: body.districtId,
+        parentCourtId: body.parentCourtId === id ? null : body.parentCourtId,
         nameBn: body.nameBn,
         nameEn: body.nameEn,
         courtType: body.courtType,
+        designation: body.designation,
+        unitNumber: body.unitNumber,
         address: body.address,
         latitude: body.latitude ?? null,
         longitude: body.longitude ?? null,
@@ -90,7 +102,49 @@ export async function PUT(request: Request) {
       action: "COURT_UPDATE",
       entityType: "Court",
       entityId: court.id,
-      diff: { nameEn: court.nameEn, source: court.source },
+      diff: {
+        nameEn: court.nameEn,
+        courtType: court.courtType,
+        unitNumber: court.unitNumber,
+        isActive: court.isActive,
+        source: court.source,
+      },
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+    });
+
+    return NextResponse.json({ ok: true, court });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+const toggleSchema = z.object({
+  id: z.string().uuid(),
+  isActive: z.boolean(),
+});
+
+export async function PATCH(request: Request) {
+  const originErr = requireSameOrigin(request);
+  if (originErr) return originErr;
+
+  try {
+    const admin = await requireAdmin();
+    const body = toggleSchema.parse(await request.json());
+
+    const court = await prisma.court.update({
+      where: { id: body.id },
+      data: { isActive: body.isActive, lastUpdatedAt: new Date() },
+    });
+
+    const meta = getRequestMeta(request);
+    await writeAuditLog({
+      actorId: admin.userId,
+      actorRole: admin.role,
+      action: body.isActive ? "COURT_ACTIVATE" : "COURT_DEACTIVATE",
+      entityType: "Court",
+      entityId: court.id,
+      diff: { isActive: court.isActive },
       ip: meta.ip,
       userAgent: meta.userAgent,
     });
