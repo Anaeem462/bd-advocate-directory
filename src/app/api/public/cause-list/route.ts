@@ -50,7 +50,9 @@ export async function GET(request: Request) {
 
     if (caseTypeId) filters.push({ caseTypeId });
     if (courtId) filters.push({ courtId });
-    if (caseYear >= 1947 && caseYear <= 2100) filters.push({ caseYear });
+    if (Number.isInteger(caseYear) && caseYear >= 1 && caseYear <= 2100) {
+      filters.push({ caseYear });
+    }
     if (caseNumber) {
       filters.push({
         caseNumberNorm: { contains: normalizeCaseNumber(caseNumber), mode: "insensitive" },
