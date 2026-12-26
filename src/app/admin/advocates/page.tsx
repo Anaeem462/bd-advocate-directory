@@ -1,7 +1,7 @@
 import { getDictionary, getServerLocale, pickLocalized } from "@/i18n";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { AdminAdvocateActions } from "@/components/AdminAdvocateActions";
+import { AdminAdvocateActions } from "@/components/admin/AdminAdvocateActions";
 
 export const dynamic = "force-dynamic";
 

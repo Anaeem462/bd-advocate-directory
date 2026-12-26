@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] SMS প্রোভাইডার অ্যাডাপ্টার (`console` ডেভ/টেস্ট মোড অথবা `http` আসল গেটওয়ে)।
+ */
+
 export interface SmsSendResult {
   ok: boolean;
   providerRef?: string;

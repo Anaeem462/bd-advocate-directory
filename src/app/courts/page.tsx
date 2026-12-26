@@ -1,6 +1,6 @@
 import { getDictionary, getServerLocale } from "@/i18n";
 import { prisma } from "@/lib/db";
-import { CourtsBrowserClient } from "@/components/CourtsBrowserClient";
+import { CourtsBrowserClient } from "@/components/courts/CourtsBrowserClient";
 
 export const dynamic = "force-dynamic";
 

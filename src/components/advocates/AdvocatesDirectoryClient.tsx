@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] পাবলিক `/advocates` ডিরেক্টরি: নাম, বিশেষজ্ঞতা ও বিভাগ→জেলা→আদালতের ধরন→আদালত ফিল্টারসহ ছবি ও অপ্ট-ইন মোবাইল নম্বর প্রদর্শন।
+ */
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Briefcase, MapPin, Phone, RotateCcw, Search, ShieldCheck } from "lucide-react";

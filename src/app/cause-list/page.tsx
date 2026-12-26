@@ -3,7 +3,7 @@ import { getDictionary, getServerLocale } from "@/i18n";
 import { prisma } from "@/lib/db";
 import { PUBLIC_CASE_SELECT, PUBLIC_CASE_WHERE } from "@/lib/projections";
 import { isoToUtcDate, normalizeCaseNumber, utcDateToISO } from "@/lib/utils";
-import { PublicCauseListClient } from "@/components/PublicCauseListClient";
+import { PublicCauseListClient } from "@/components/cause-list/PublicCauseListClient";
 
 export const dynamic = "force-dynamic";
 

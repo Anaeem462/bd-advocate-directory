@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] সার্ভার-সাইড ভাষা (বাংলা `bn` ডিফল্ট, ইংরেজি `en`) নির্বাচন ও কুকি থেকে ডিকশনারি লোড করার হেল্পার।
+ */
+
 import { cookies } from "next/headers";
 import { bn } from "./bn";
 import { en } from "./en";

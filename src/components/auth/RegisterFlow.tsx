@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] নতুন আইনজীবী নিবন্ধনের ৩-ধাপ ফ্লো: মোবাইল OTP পাঠানো → যাচাই → প্রোফাইল ও যাচাইকরণ নথি জমা (`PENDING` স্ট্যাটাস)।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";

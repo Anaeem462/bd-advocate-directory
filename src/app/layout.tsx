@@ -4,8 +4,8 @@ import "./globals.css";
 import { getDictionary, getServerLocale, pickLocalized } from "@/i18n";
 import { I18nProvider } from "@/i18n/client";
 import { getSession } from "@/lib/auth";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 const notoBengali = Noto_Sans_Bengali({
   subsets: ["bengali"],

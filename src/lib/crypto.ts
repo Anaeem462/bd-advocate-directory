@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] নিরাপদ ক্রিপ্টোগ্রাফি হেল্পার: OTP ও সেশন টোকেন HMAC হ্যাশিং, constant-time তুলনা এবং লোকাল প্রাইভেট ফাইলের স্বাক্ষরিত (signed) URL তৈরি।
+ */
+
 import crypto from "crypto";
 
 const getEnv = (key: string, fallback: string) => {

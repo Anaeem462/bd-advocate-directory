@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] সকল ফর্ম ও API ইনপুটের Zod ভ্যালিডেশন। সংবেদনশীল মামলা (শিশু, যৌন অপরাধ, পারিবারিক, রুদ্ধদ্বার) পাবলিক করা এখানেই ব্লক করা হয়।
+ */
+
 import { z } from "zod";
 import { normalizeBdMobile } from "./utils";
 import { ALL_COURT_TYPE_VALUES } from "./court-templates";

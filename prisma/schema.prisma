@@ -1,3 +1,7 @@
+// [বাংলা নোট] PostgreSQL ডেটাবেজ স্কিমা — সকল টেবিল, সম্পর্ক (Relation), ইনডেক্স ও Enum এখানে সংজ্ঞায়িত।
+// স্কিমা বদলালে `npx prisma generate` এবং মাইগ্রেশন/db push চালান।
+// সতর্কতা: সংবেদনশীল মামলার CHECK কনস্ট্রেইন্ট (`cases_sensitive_cannot_be_public`) `prisma/sql/0001_constraints.sql`-এ আছে।
+//
 // Bangladesh Advocates Directory & Cause List (অ্যাডভোকেট ডিরেক্টরি ও কজ লিস্ট)
 // Prisma schema for PostgreSQL
 

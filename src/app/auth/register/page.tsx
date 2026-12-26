@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getDictionary, getServerLocale } from "@/i18n";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { RegisterFlow } from "@/components/RegisterFlow";
+import { RegisterFlow } from "@/components/auth/RegisterFlow";
 
 export const dynamic = "force-dynamic";
 

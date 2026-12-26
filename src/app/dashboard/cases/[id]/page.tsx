@@ -1,133 +1,113 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, History } from "lucide-react";
-import { getDictionary, getServerLocale } from "@/i18n";
+import { getDictionary, getServerLocale, pickLocalized } from "@/i18n";
 import { requireAdvocate } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { formatDateDDMMYYYY, utcDateToISO } from "@/lib/utils";
-import { CaseForm } from "@/components/CaseForm";
-import { CaseDetailActions } from "@/components/CaseDetailClient";
+import { withSerialNumbers } from "@/lib/cases";
+import { formatDateDDMMYYYY, formatNum, getDhakaTodayISO, isoToUtcDate } from "@/lib/utils";
+import { PrintToolbar } from "@/components/shared/PrintToolbar";
 
 export const dynamic = "force-dynamic";
 
-export default async function CaseDetailPage({
-  params,
+export default async function PrintCauseListPage({
+  searchParams,
 }: {
-  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const session = await requireAdvocate();
-  const { id } = await params;
+  const sp = await searchParams;
   const locale = await getServerLocale();
   const t = getDictionary(locale);
 
-  const [existing, courts, caseTypes] = await Promise.all([
-    prisma.case.findUnique({
-      where: { id },
-      include: {
-        court: { select: { id: true, nameBn: true, nameEn: true } },
-        caseType: { select: { id: true, code: true, nameBn: true, nameEn: true } },
-        hearings: { orderBy: [{ hearingDate: "desc" }, { createdAt: "desc" }] },
-      },
-    }),
-    prisma.court.findMany({
-      where: { isActive: true },
-      select: { id: true, nameBn: true, nameEn: true },
-      orderBy: { nameEn: "asc" },
-    }),
-    prisma.caseType.findMany({
-      where: { isActive: true },
-      select: { id: true, code: true, nameBn: true, nameEn: true },
-      orderBy: { sortOrder: "asc" },
-    }),
-  ]);
+  const dateISO =
+    typeof sp.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.date)
+      ? sp.date
+      : getDhakaTodayISO();
 
-  if (!existing) notFound();
-  if (session.role !== "ADMIN" && existing.advocateId !== session.advocateProfile.id) {
-    notFound();
-  }
+  const raw = await prisma.case.findMany({
+    where: {
+      advocateId: session.advocateProfile.id,
+      archivedAt: null,
+      nextDate: isoToUtcDate(dateISO),
+    },
+    include: {
+      court: { select: { nameBn: true, nameEn: true } },
+      caseType: { select: { code: true } },
+    },
+  });
+  const rows = withSerialNumbers(raw);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <Link href="/dashboard/cases" className="inline-flex items-center gap-1 text-sm font-medium text-civic-700 hover:underline">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {t.common.back}
-          </Link>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">
-            {existing.caseType.code} {existing.caseNumber}/{existing.caseYear}
-          </h1>
-          <p className="text-sm text-slate-600">
-            {existing.partyOneShortName} vs {existing.partyTwoShortName}
+    <div>
+      <PrintToolbar dateISO={dateISO} />
+      <div className="card p-6">
+        <div className="flex items-end justify-between border-b-2 border-civic-800 pb-3">
+          <div>
+            <h1 className="text-xl font-bold text-civic-950">
+              {locale === "bn" ? "দৈনিক কজ লিস্ট (কেস ডায়েরি)" : "Daily Cause List (Case Diary)"}
+            </h1>
+            <p className="text-sm text-slate-700">
+              {pickLocalized(
+                locale,
+                session.advocateProfile.fullNameBn,
+                session.advocateProfile.fullNameEn
+              )}
+            </p>
+          </div>
+          <p className="text-base font-bold text-civic-900">
+            {formatDateDDMMYYYY(isoToUtcDate(dateISO), locale, { isDateOnly: true })}
           </p>
         </div>
-        <div className="flex gap-2">
-          {existing.archivedAt && (
-            <span className="badge bg-rose-50 text-rose-800">{t.case.archived}</span>
-          )}
-          <span className={`badge ${existing.isPublic ? "bg-civic-50 text-civic-800" : "bg-slate-100 text-slate-700"}`}>
-            {existing.isPublic ? t.case.publicLabel : t.case.privateLabel}
-          </span>
-        </div>
-      </div>
 
-      <CaseDetailActions
-        caseId={existing.id}
-        isArchived={Boolean(existing.archivedAt)}
-        status={existing.status}
-      />
-
-      <section className="card p-5">
-        <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-          <History className="h-4 w-4 text-civic-700" aria-hidden="true" />
-          {t.case.hearingHistory}
-        </h2>
-        {existing.hearings.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">{t.common.noData}</p>
-        ) : (
-          <ol className="mt-4 divide-y divide-slate-100 text-sm">
-            {existing.hearings.map((h) => (
-              <li key={h.id} className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row">
-                <div>
-                  <span className="font-semibold text-slate-900">
-                    {formatDateDDMMYYYY(h.hearingDate, locale, { isDateOnly: true })}
-                  </span>
-                  {h.stage && <span className="ml-2 text-slate-700">— {h.stage}</span>}
-                </div>
-                {h.note && <span className="text-xs text-slate-500">{h.note}</span>}
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-
-      <div>
-        <h2 className="mb-3 text-base font-bold text-slate-900">{t.case.editCase}</h2>
-        <CaseForm
-          mode="edit"
-          courts={courts}
-          caseTypes={caseTypes}
-          initial={{
-            id: existing.id,
-            courtId: existing.courtId,
-            caseTypeId: existing.caseTypeId,
-            caseNumber: existing.caseNumber,
-            caseYear: existing.caseYear,
-            sideRepresented: existing.sideRepresented,
-            partyOneShortName: existing.partyOneShortName,
-            partyTwoShortName: existing.partyTwoShortName,
-            previousDate: utcDateToISO(existing.previousDate),
-            previousStage: existing.previousStage ?? "",
-            nextDate: utcDateToISO(existing.nextDate),
-            nextStage: existing.nextStage ?? "",
-            privateNotes: existing.privateNotes ?? "",
-            isPublic: existing.isPublic,
-            involvesChild: existing.involvesChild,
-            isSexualOffence: existing.isSexualOffence,
-            isFamilyMatter: existing.isFamilyMatter,
-            isClosedHearing: existing.isClosedHearing,
-          }}
-        />
+        <table className="mt-4 w-full border-collapse text-xs">
+          <thead>
+            <tr className="bg-civic-50 text-left">
+              <th className="border border-slate-300 px-2 py-2">{t.case.serialNo}</th>
+              <th className="border border-slate-300 px-2 py-2">{t.case.caseType}</th>
+              <th className="border border-slate-300 px-2 py-2">{t.case.court}</th>
+              <th className="border border-slate-300 px-2 py-2">{t.case.parties}</th>
+              <th className="border border-slate-300 px-2 py-2">{t.case.previousDate}</th>
+              <th className="border border-slate-300 px-2 py-2">{t.case.nextStage}</th>
+              <th className="border border-slate-300 px-2 py-2">{t.case.privateNotes}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={7} className="border border-slate-300 px-3 py-8 text-center text-slate-500">
+                  {t.common.noData}
+                </td>
+              </tr>
+            ) : (
+              rows.map((c) => (
+                <tr key={c.id}>
+                  <td className="border border-slate-300 px-2 py-2 text-center font-semibold">
+                    {formatNum(c.serialNo, locale)}
+                  </td>
+                  <td className="border border-slate-300 px-2 py-2 font-semibold">
+                    {c.caseType.code} {c.caseNumber}/{c.caseYear}
+                    <div className="text-[10px] font-normal text-slate-500">
+                      {c.isPublic ? t.case.publicLabel : t.case.privateLabel}
+                    </div>
+                  </td>
+                  <td className="border border-slate-300 px-2 py-2">
+                    {pickLocalized(locale, c.court.nameBn, c.court.nameEn)}
+                  </td>
+                  <td className="border border-slate-300 px-2 py-2">
+                    {c.partyOneShortName} vs {c.partyTwoShortName}
+                    <div className="text-[10px] text-slate-500">{t.case.sides[c.sideRepresented]}</div>
+                  </td>
+                  <td className="border border-slate-300 px-2 py-2">
+                    {formatDateDDMMYYYY(c.previousDate, locale, { isDateOnly: true })}
+                    {c.previousStage && <div className="text-[10px] text-slate-500">{c.previousStage}</div>}
+                  </td>
+                  <td className="border border-slate-300 px-2 py-2">{c.nextStage || "—"}</td>
+                  <td className="border border-slate-300 px-2 py-2 whitespace-pre-wrap">
+                    {c.privateNotes || "—"}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
       </div>
     </div>
   );

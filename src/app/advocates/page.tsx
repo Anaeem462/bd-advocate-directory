@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { PUBLIC_ADVOCATE_CARD_SELECT, sanitizePublicAdvocateCard } from "@/lib/projections";
-import { AdvocatesDirectoryClient } from "@/components/AdvocatesDirectoryClient";
+import { AdvocatesDirectoryClient } from "@/components/advocates/AdvocatesDirectoryClient";
 
 export const dynamic = "force-dynamic";
 

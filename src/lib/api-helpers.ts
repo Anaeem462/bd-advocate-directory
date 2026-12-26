@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] সব API রুটের জন্য কমন এরর হ্যান্ডলিং, একই-অরিজিন (CSRF) সুরক্ষা এবং IP/User-Agent মেটাডেটা হেল্পার।
+ */
+
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { Prisma } from "@prisma/client";

@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] মামলার বিস্তারিত পেজের অ্যাকশন: পরবর্তী তারিখ হালনাগাদ (ইতিহাস সংরক্ষণসহ), মামলা নিষ্পত্তি/বন্ধ ও আর্কাইভ/পুনরুদ্ধার।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";

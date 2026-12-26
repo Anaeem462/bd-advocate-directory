@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] অ্যাডমিন `/admin/courts` ম্যানেজার: বিভাগ→জেলা নির্বাচন, বাল্ক আদালত বিল্ডার (১, ২, ৩…), একক/নতুন আদালত যোগ, CSV ইমপোর্ট ও সক্রিয়/নিষ্ক্রিয় টগল।
+ */
+
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Layers, PlusCircle, Upload, Power } from "lucide-react";

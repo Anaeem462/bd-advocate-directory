@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] অ্যাডমিন ও গুরুত্বপূর্ণ পরিবর্তনের অডিট লগ। OTP, টোকেন, পাসওয়ার্ড ও privateNotes স্বয়ংক্রিয়ভাবে `[REDACTED]` করে সংরক্ষণ করে।
+ */
+
 import { Prisma } from "@prisma/client";
 import { prisma } from "./db";
 import { hashIp } from "./crypto";

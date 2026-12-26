@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] হেডলেস Chromium (HarfBuzz) দিয়ে সঠিক বাংলা যুক্তাক্ষরসহ দৈনিক কজ লিস্টের PDF তৈরি। সার্ভারলেসে Chromium না থাকলে ব্রাউজার Print → Save as PDF ব্যবহার করা হয়।
+ */
+
 import fs from "fs";
 import { chromium } from "playwright-core";
 import type { AppLocale } from "@/i18n";

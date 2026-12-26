@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] সাইটের গ্লোবাল সুইচ (পাবলিক ফলাফল পরিসংখ্যান ডিফল্ট OFF) এবং শর্তাবলি/গোপনীয়তা নীতির খসড়া সম্পাদনা।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";

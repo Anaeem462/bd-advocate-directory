@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] দৈনিক কজ লিস্ট প্রিন্ট ও PDF ডাউনলোড টুলবার (`@media print`-এ এটি লুকিয়ে থাকে)।
+ */
+
 import { Printer, FileDown } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 

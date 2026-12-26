@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] ফাইল আপলোড ও স্টোরেজ অ্যাডাপ্টার (local/tmp অথবা S3/R2)। Magic-byte যাচাই ও sharp দিয়ে প্রোফাইল ছবি WebP-তে রিসাইজ করে EXIF মুছে ফেলে।
+ */
+
 import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";

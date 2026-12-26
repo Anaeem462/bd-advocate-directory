@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] ক্লায়েন্ট কম্পোনেন্টে `useI18n()` হুক দিয়ে বাংলা/ইংরেজি লেখা ব্যবহারের Context Provider।
+ */
+
 import React, { createContext, useContext } from "react";
 import type { AppLocale, Dictionary } from "./types";
 import { bn } from "./bn";

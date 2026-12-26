@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] ড্যাশবোর্ডে শুনানির রিমাইন্ডার বা বিজ্ঞপ্তি 'পঠিত' হিসেবে চিহ্নিত করার বাটন।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";

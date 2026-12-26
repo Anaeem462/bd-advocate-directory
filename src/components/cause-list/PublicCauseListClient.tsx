@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] পাবলিক `/cause-list` সার্চ: মামলার ধরন/নম্বর/সাল (ধনাত্মক পূর্ণসংখ্যা), বিভাগ→জেলা→আদালতের ধরন→আদালত ও তারিখ, এবং পক্ষের নাম দিয়ে সার্চ।
+ */
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search, RotateCcw } from "lucide-react";

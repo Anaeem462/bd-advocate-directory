@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] আইনজীবীর ব্যক্তিগত প্রোফাইল, ছবি ও গোপন যাচাইকরণ নথি আপলোড এবং গোপনীয়তা সুইচ সম্পাদনার ফর্ম।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";

@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] পাবলিক তথ্য সংশোধন, অপসারণ বা গোপনীয়তা অভিযোগ জমা দেওয়ার ফর্ম।
+ */
+
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 

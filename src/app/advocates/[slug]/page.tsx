@@ -11,7 +11,7 @@ import {
 } from "@/lib/projections";
 import { getAdvocateOutcomeStats, isOutcomeStatsPublicEnabled } from "@/lib/cases";
 import { formatDateDDMMYYYY, formatNum, getDhakaTodayISO, isoToUtcDate } from "@/lib/utils";
-import { MapEmbed } from "@/components/MapEmbed";
+import { MapEmbed } from "@/components/shared/MapEmbed";
 
 export const dynamic = "force-dynamic";
 

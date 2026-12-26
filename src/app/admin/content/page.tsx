@@ -2,7 +2,7 @@ import { getDictionary, getServerLocale } from "@/i18n";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { isOutcomeStatsPublicEnabled } from "@/lib/cases";
-import { AdminSettingsClient } from "@/components/AdminSettingsClient";
+import { AdminSettingsClient } from "@/components/admin/AdminSettingsClient";
 
 export const dynamic = "force-dynamic";
 

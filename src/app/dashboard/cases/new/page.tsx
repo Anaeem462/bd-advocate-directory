@@ -1,7 +1,7 @@
 import { getDictionary, getServerLocale } from "@/i18n";
 import { requireAdvocate } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { CaseForm } from "@/components/CaseForm";
+import { CaseForm } from "@/components/cases/CaseForm";
 
 export const dynamic = "force-dynamic";
 

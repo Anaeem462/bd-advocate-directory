@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] নতুন মামলা যোগ বা সম্পাদনার ফর্ম। সংবেদনশীল চেকবক্স চালু থাকলে পাবলিক সুইচ স্বয়ংক্রিয়ভাবে লক হয়ে যায়।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ShieldAlert } from "lucide-react";

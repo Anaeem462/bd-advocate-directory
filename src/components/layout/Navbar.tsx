@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] সাইটের উপরের নেভিগেশন বার (ডেস্কটপ ও মোবাইল মেনু, ভাষা পরিবর্তন ও লগআউট বাটন)।
+ */
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";

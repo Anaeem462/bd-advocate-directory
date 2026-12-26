@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] সংশোধন/অপসারণ অনুরোধের অবস্থা (`In Review`, `Resolved`, `Rejected`) হালনাগাদ করার অ্যাকশন।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 

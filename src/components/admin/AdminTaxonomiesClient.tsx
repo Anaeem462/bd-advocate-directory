@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] মামলার ধরন (`TS`, `CR`, ইত্যাদি) ও বিশেষজ্ঞতার ক্ষেত্র যোগ বা আপডেট করার ফর্ম।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 

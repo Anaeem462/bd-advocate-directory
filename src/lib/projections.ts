@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] সতর্কতা — কঠোর পাবলিক ডেটা Allowlist! এনরোলমেন্ট নম্বর, যাচাইকরণ নথি, প্রাইভেট নোট বা সংবেদনশীল মামলা যেন কখনোই পাবলিক API/HTML-এ ফাঁস না হয় তা নিশ্চিত করে।
+ */
+
 import type { Prisma } from "@prisma/client";
 import { getPublicFileUrl } from "./storage";
 

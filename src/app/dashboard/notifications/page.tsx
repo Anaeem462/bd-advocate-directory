@@ -3,7 +3,7 @@ import { getDictionary, getServerLocale, pickLocalized } from "@/i18n";
 import { requireAdvocate } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatDateTimeDhaka } from "@/lib/utils";
-import { NotificationActions } from "@/components/NotificationActions";
+import { NotificationActions } from "@/components/dashboard/NotificationActions";
 
 export const dynamic = "force-dynamic";
 

@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] অ্যাডমিন প্যানেলে আইনজীবী যাচাই, প্রত্যাখ্যান, স্থগিত, পুনরুদ্ধার এবং স্বাক্ষরিত লিংকে গোপন নথি দেখার বাটনসমূহ।
+ */
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";

@@ -3,7 +3,7 @@ import { requireAdvocate } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { withSerialNumbers } from "@/lib/cases";
 import { formatDateDDMMYYYY, formatNum, getDhakaTodayISO, isoToUtcDate } from "@/lib/utils";
-import { PrintToolbar } from "@/components/PrintToolbar";
+import { PrintToolbar } from "@/components/shared/PrintToolbar";
 
 export const dynamic = "force-dynamic";
 

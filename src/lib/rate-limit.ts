@@ -1,4 +1,8 @@
 /**
+ * [বাংলা নোট] OTP, লগইন, পাবলিক সার্চ ও ফর্ম সাবমিশনের জন্য sliding-window রেট লিমিটার (মাল্টি-ইনস্ট্যান্সে Redis-এ বদলানো যাবে)।
+ */
+
+/**
  * Lightweight sliding-window rate limiter.
  * Uses an in-memory Map for single-instance/dev deployments and can be swapped
  * for Redis when REDIS_URL is configured for multi-instance production.

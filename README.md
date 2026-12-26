@@ -3,6 +3,8 @@
 A secure, mobile-first, neutral web platform for advocates in Bangladesh built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **PostgreSQL + Prisma**, configurable **mobile OTP authentication**, pluggable **object storage**, full **Unicode Bangla (default) & English** localization, **`Asia/Dhaka`** timezone (`DD/MM/YYYY`), and **HarfBuzz-shaped Bangla PDF export** via headless Chromium.
 
 > **Important Notice:** All seeded advocates, courts, cases, phone numbers, and enrolment numbers are **100% fictional** and clearly marked `[FICTIONAL]` / `[কাল্পনিক]`. Never invent or scrape real court data without permission; enter real courts manually or via the Admin CSV importer with recorded source attribution.
+>
+> **বাংলা ডেভেলপার গাইড:** ফোল্ডার কাঠামো ও কোন ফিচার কোথায় এডিট করতে হবে তা জানতে পড়ুন [docs/DEVELOPER_GUIDE_BN.md](./docs/DEVELOPER_GUIDE_BN.md)।
 
 ## Key Features
 

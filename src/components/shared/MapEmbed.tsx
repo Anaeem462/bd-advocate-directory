@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] ধীর ইন্টারনেটের জন্য ক্লিক-টু-লোড হালকা OpenStreetMap ম্যাপ ভিউয়ার।
+ */
+
 import { useState } from "react";
 import { MapPin, ExternalLink } from "lucide-react";
 

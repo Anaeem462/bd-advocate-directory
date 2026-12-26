@@ -1,7 +1,7 @@
 import { getDictionary, getServerLocale, pickLocalized } from "@/i18n";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { AdminTaxonomiesClient } from "@/components/AdminTaxonomiesClient";
+import { AdminTaxonomiesClient } from "@/components/admin/AdminTaxonomiesClient";
 
 export const dynamic = "force-dynamic";
 

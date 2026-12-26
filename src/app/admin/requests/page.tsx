@@ -2,7 +2,7 @@ import { getDictionary, getServerLocale } from "@/i18n";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatDateTimeDhaka } from "@/lib/utils";
-import { AdminRequestAction } from "@/components/AdminRequestAction";
+import { AdminRequestAction } from "@/components/admin/AdminRequestAction";
 
 export const dynamic = "force-dynamic";
 

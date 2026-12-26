@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] মামলা সংক্রান্ত মূল লজিক: স্বয়ংক্রিয় ক্রমিক নম্বর, ডুপ্লিকেট/তারিখ সংঘর্ষ/মেয়াদোত্তীর্ণ সতর্কতা, অ্যাটমিক শুনানির ইতিহাস সংরক্ষণ এবং বাদী বনাম আসামি পক্ষের আলাদা ফলাফল হিসাব।
+ */
+
 import type { CaseOutcome, CaseSide, Prisma } from "@prisma/client";
 import { prisma } from "./db";
 import { getDhakaTodayISO, isoToUtcDate, utcDateToISO } from "./utils";

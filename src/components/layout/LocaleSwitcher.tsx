@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] এক ক্লিকে বাংলা ও ইংরেজি ভাষা পরিবর্তনের বাটন (`/api/locale`-এ কুকি সেট করে)।
+ */
+
 import { useRouter } from "next/navigation";
 import { Globe } from "lucide-react";
 import { useState } from "react";

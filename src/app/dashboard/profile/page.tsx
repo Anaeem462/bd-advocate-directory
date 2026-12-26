@@ -2,7 +2,7 @@ import { getDictionary, getServerLocale } from "@/i18n";
 import { requireAdvocate } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { formatDateDDMMYYYY } from "@/lib/utils";
-import { ProfileEditor } from "@/components/ProfileEditor";
+import { ProfileEditor } from "@/components/advocates/ProfileEditor";
 
 export const dynamic = "force-dynamic";
 

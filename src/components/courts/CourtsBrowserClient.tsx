@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * [বাংলা নোট] পাবলিক `/courts` পেজের ৪-ধাপের ইনস্ট্যান্ট ক্যাসকেডিং ব্রাউজার (বিভাগ → জেলা → আদালতের ধরন → নির্দিষ্ট আদালত)।
+ */
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Building2, MapPin, Users, RotateCcw } from "lucide-react";

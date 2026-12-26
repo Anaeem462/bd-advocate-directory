@@ -1,5 +1,5 @@
 import { getDictionary, getServerLocale } from "@/i18n";
-import { CorrectionRequestForm } from "@/components/CorrectionRequestForm";
+import { CorrectionRequestForm } from "@/components/shared/CorrectionRequestForm";
 
 export default async function RequestsPage() {
   const locale = await getServerLocale();

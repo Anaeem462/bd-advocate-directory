@@ -1,3 +1,7 @@
+/**
+ * [বাংলা নোট] সেশন ও অনুমতি (RBAC) ব্যবস্থাপনা। সব প্রাইভেট API ও পেজে `requireAuth`, `requireAdvocate`, `requireAdmin` দিয়ে সার্ভার-সাইড অ্যাক্সেস যাচাই করা হয়।
+ */
+
 import { cookies } from "next/headers";
 import { prisma } from "./db";
 import { generateSessionToken, hashIp, hashSessionToken } from "./crypto";
