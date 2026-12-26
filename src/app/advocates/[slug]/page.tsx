@@ -109,7 +109,9 @@ export default async function AdvocateProfilePage({
             {adv.mobile && (
               <p className="flex items-center gap-2 text-slate-800">
                 <Phone className="h-4 w-4 text-civic-700" aria-hidden="true" />
-                <span>{adv.mobile}</span>
+                <a href={`tel:${adv.mobile}`} className="font-semibold text-civic-800 hover:underline">
+                  {adv.mobile}
+                </a>
               </p>
             )}
             {adv.email && (

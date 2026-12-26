@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
-import { PUBLIC_ADVOCATE_CARD_SELECT } from "@/lib/projections";
-import { getPublicFileUrl } from "@/lib/storage";
+import { PUBLIC_ADVOCATE_CARD_SELECT, sanitizePublicAdvocateCard } from "@/lib/projections";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { handleApiError, jsonError } from "@/lib/api-helpers";
 
@@ -67,11 +66,7 @@ export async function GET(request: Request) {
       total,
       page,
       pageSize,
-      items: rows.map((r) => ({
-        ...r,
-        photoUrl: getPublicFileUrl(r.photoKey),
-        photoKey: undefined,
-      })),
+      items: rows.map(sanitizePublicAdvocateCard),
     });
   } catch (err) {
     return handleApiError(err);

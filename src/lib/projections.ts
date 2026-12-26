@@ -18,6 +18,12 @@ export const PUBLIC_ADVOCATE_CARD_SELECT = {
   languages: true,
   chamberAddress: true,
   verifiedAt: true,
+  isMobilePublic: true,
+  user: {
+    select: {
+      mobile: true,
+    },
+  },
   courts: {
     select: {
       court: {
@@ -58,6 +64,37 @@ export const PUBLIC_ADVOCATE_CARD_SELECT = {
     },
   },
 } satisfies Prisma.AdvocateProfileSelect;
+
+export type PublicAdvocateCardRow = Prisma.AdvocateProfileGetPayload<{
+  select: typeof PUBLIC_ADVOCATE_CARD_SELECT;
+}>;
+
+export function sanitizePublicAdvocateCard(row: PublicAdvocateCardRow) {
+  return {
+    id: row.id,
+    slug: row.slug,
+    fullNameBn: row.fullNameBn,
+    fullNameEn: row.fullNameEn,
+    photoUrl: getPublicFileUrl(row.photoKey),
+    barAssociationName: row.barAssociationName,
+    yearsOfPractice: row.yearsOfPractice,
+    languages: row.languages,
+    chamberAddress: row.chamberAddress,
+    verifiedAt: row.verifiedAt ? row.verifiedAt.toISOString() : null,
+    // Privacy-gated opt-in mobile number ONLY:
+    mobile: row.isMobilePublic ? row.user.mobile : null,
+    courts: row.courts.map((c) => ({
+      id: c.court.id,
+      slug: c.court.slug,
+      nameBn: c.court.nameBn,
+      nameEn: c.court.nameEn,
+      courtType: c.court.courtType,
+      districtId: c.court.district.id,
+      divisionId: c.court.district.division.id,
+    })),
+    expertiseAreas: row.expertiseAreas.map((e) => e.expertiseArea),
+  };
+}
 
 export const PUBLIC_ADVOCATE_DETAIL_SELECT = {
   ...PUBLIC_ADVOCATE_CARD_SELECT,
