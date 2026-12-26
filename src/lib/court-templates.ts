@@ -2,6 +2,7 @@ import type { CourtType } from "@prisma/client";
 import { toBanglaDigits } from "./utils";
 
 export type CourtCategory =
+  | "SUPREME"
   | "CIVIL_AND_SESSIONS"
   | "JUDICIAL_MAGISTRACY"
   | "METROPOLITAN_MAGISTRACY"
@@ -19,23 +20,54 @@ export interface CourtTemplate {
 }
 
 export const COURT_CATEGORY_LABELS: Record<CourtCategory, { bn: string; en: string }> = {
+  SUPREME: {
+    bn: "সুপ্রিম কোর্ট",
+    en: "Supreme Court",
+  },
   CIVIL_AND_SESSIONS: {
-    bn: "জেলা ও দায়রা জজ / দেওয়ানি আদালতসমূহ",
-    en: "District, Sessions & Civil Courts",
+    bn: "জেলা ও দায়রা জজ আদালতসমূহ",
+    en: "District & Sessions Judge Courts",
   },
   JUDICIAL_MAGISTRACY: {
-    bn: "জুডিশিয়াল ম্যাজিস্ট্রেসি আদালতসমূহ",
-    en: "Judicial Magistracy Courts",
+    bn: "চিফ জুডিশিয়াল ম্যাজিস্ট্রেট আদালতসমূহ",
+    en: "Chief Judicial Magistrate Courts",
   },
   METROPOLITAN_MAGISTRACY: {
-    bn: "মেট্রোপলিটন ম্যাজিস্ট্রেসি আদালতসমূহ (মহানগর)",
-    en: "Metropolitan Magistracy Courts",
+    bn: "মেট্রোপলিটন ম্যাজিস্ট্রেট আদালতসমূহ",
+    en: "Metropolitan Magistrate Courts",
   },
   TRIBUNALS_AND_SPECIAL: {
     bn: "ট্রাইব্যুনাল ও বিশেষ আদালতসমূহ",
     en: "Tribunals & Special Courts",
   },
 };
+
+export function getCourtCategoryForType(courtType: CourtType | string): CourtCategory {
+  switch (courtType) {
+    case "SUPREME_APPELLATE":
+    case "SUPREME_HIGH_COURT":
+      return "SUPREME";
+    case "DISTRICT_JUDGE":
+    case "ADDITIONAL_DISTRICT_JUDGE":
+    case "JOINT_DISTRICT_JUDGE":
+    case "SENIOR_ASSISTANT_JUDGE":
+    case "ASSISTANT_JUDGE":
+    case "SESSIONS":
+    case "METROPOLITAN_SESSIONS":
+      return "CIVIL_AND_SESSIONS";
+    case "CHIEF_JUDICIAL_MAGISTRATE":
+    case "ADDITIONAL_CHIEF_JUDICIAL_MAGISTRATE":
+    case "SENIOR_JUDICIAL_MAGISTRATE":
+    case "JUDICIAL_MAGISTRATE":
+      return "JUDICIAL_MAGISTRACY";
+    case "CHIEF_METROPOLITAN_MAGISTRATE":
+    case "ADDITIONAL_CHIEF_METROPOLITAN_MAGISTRATE":
+    case "METROPOLITAN_MAGISTRATE":
+      return "METROPOLITAN_MAGISTRACY";
+    default:
+      return "TRIBUNALS_AND_SPECIAL";
+  }
+}
 
 /**
  * Standard Bangladesh court designations (templates only — NO district-specific
